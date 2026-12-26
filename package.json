@@ -1,0 +1,9 @@
+{
+  "name": "bambuddy-drucker-card",
+  "version": "0.3.0",
+  "private": true,
+  "description": "Dashboard-Karte für 3D-Drucker aus der Home-Assistant-Integration BamBuddy",
+  "license": "MIT",
+  "scripts": { "test": "node tests/card.test.js" },
+  "devDependencies": { "@mdi/js": "^7.4.47", "playwright": "^1.50.0" }
+}
