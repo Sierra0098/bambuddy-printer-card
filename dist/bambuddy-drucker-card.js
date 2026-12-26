@@ -4,7 +4,7 @@
  * https://github.com/Sierra0098/bambuddy-printer-card
  * Inoffizielles Projekt, keine Verbindung zu Bambu Lab oder BamBuddy. Lizenz: MIT
  */
-const VERSION = "0.3.1";
+const VERSION = "0.3.2";
 const CARD = "bambuddy-drucker-card";
 const EDITOR = "bambuddy-drucker-card-editor";
 const PLATFORM = "bambuddy";
@@ -485,6 +485,10 @@ class BambuddyDruckerCard extends HTMLElement {
     }, 60);
     this._dialog.addEventListener("close", () => this._onClose());
     this._syncLink = this._syncLink.bind(this);
+    // Popups liegen geschlossen außerhalb des Bildes: beim Öffnen sofort ein neues Kamerabild.
+    this._visible = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) this._loadCamera();
+    });
   }
 
   setConfig(config) {
@@ -522,6 +526,8 @@ class BambuddyDruckerCard extends HTMLElement {
   connectedCallback() {
     for (const name of LINK_EVENTS) window.addEventListener(name, this._syncLink);
     for (const name of ["pointerup", "pointercancel"]) window.addEventListener(name, this._release);
+    this._visible.observe(this._card);
+    this._visible.observe(this._dialog);
     this._timer = setInterval(() => this._loadCamera(), CAMERA_SECONDS * 1000);
     this._render();
     // Erst nach dem Zeichnen steht fest, ob die Karte sichtbar ist.
@@ -532,6 +538,7 @@ class BambuddyDruckerCard extends HTMLElement {
     for (const name of LINK_EVENTS) window.removeEventListener(name, this._syncLink);
     for (const name of ["pointerup", "pointercancel"]) window.removeEventListener(name, this._release);
     clearInterval(this._timer);
+    this._visible.disconnect();
     this._pressed = false;
     // Der Link bleibt stehen, damit das Popup nach einem Neuaufbau wieder aufgeht.
     this._byLink = false;

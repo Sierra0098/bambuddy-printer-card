@@ -225,6 +225,11 @@ async function open(browser, name, { config = {}, theme = "hell", language = "de
   await page.evaluate(() => { document.getElementById("root").style.display = "none"; });
   await page.clock.runFor(30000);
   assert.equal(shots, 1);
+  // Beim Wiederöffnen kommt sofort ein neues Bild, nicht erst mit dem nächsten Takt.
+  await page.clock.pauseAt(new Date(NOW.getTime() + 3600e3));
+  await page.evaluate(() => { document.getElementById("root").style.cssText = "position:fixed;top:0"; });
+  await page.waitForTimeout(150).catch(() => {});
+  assert.equal(shots, 2);
   await done(page);
 
   // Link zu BamBuddy: immer, oder nur über eine interne Adresse von Home Assistant.

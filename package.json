@@ -1,6 +1,6 @@
 {
   "name": "bambuddy-drucker-card",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "private": true,
   "description": "Dashboard-Karte für 3D-Drucker aus der Home-Assistant-Integration BamBuddy",
   "license": "MIT",
