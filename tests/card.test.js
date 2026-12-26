@@ -215,6 +215,8 @@ async function open(browser, name, { config = {}, theme = "hell", language = "de
 
   // Kamerabild: wird regelmäßig neu geladen, aber nicht, wenn es verborgen ist.
   page = await open(browser, "druckt", { config: { layout: "full" } });
+  // Erst zählen, wenn das erste Bild da ist, auch auf langsamen Rechnern.
+  await page.waitForSelector(".live .picture:not([hidden])");
   let shots = 0;
   page.on("request", (r) => { if (r.url().includes("kamera")) shots += 1; });
   await page.clock.runFor(10500);
