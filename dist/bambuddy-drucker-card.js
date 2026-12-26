@@ -4,7 +4,7 @@
  * https://github.com/Sierra0098/bambuddy-printer-card
  * Inoffizielles Projekt, keine Verbindung zu Bambu Lab oder BamBuddy. Lizenz: MIT
  */
-const VERSION = "0.3.0";
+const VERSION = "0.3.1";
 const CARD = "bambuddy-drucker-card";
 const EDITOR = "bambuddy-drucker-card-editor";
 const PLATFORM = "bambuddy";
@@ -627,8 +627,11 @@ class BambuddyDruckerCard extends HTMLElement {
     this._loading = true;
     next.onload = () => {
       this._loading = false;
-      image.src = next.src;
-      image.hidden = false;
+      // Das Bild austauschen statt seine Adresse: Sonst lädt der Browser es ein zweites Mal.
+      next.className = image.className;
+      next.alt = "";
+      image.replaceWith(next);
+      this._images.camera = next;
     };
     next.onerror = () => { this._loading = false; };
     const full = this._hass.hassUrl ? this._hass.hassUrl(url) : url;
